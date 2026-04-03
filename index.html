@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEET PG 2026">
+<title>NEET PG 2026 – Yamini</title>
+<style>
+:root{
+  --navy:#1F3864;--blue:#2E75B6;--accent:#FFD700;
+  --green:#2E7D32;--lg:#E8F5E9;--dg:#4CAF50;
+  --orange:#E65100;--lo:#FFF3E0;--do:#FF9800;
+  --red:#C62828;--lr:#FFEBEE;
+  --purple:#6A1B9A;--lp:#F3E5F5;
+  --teal:#00695C;--lt:#E0F2F1;
+  --bg:#F0F4F8;--card:#FFF;--text:#1a1a2e;--sub:#666;--border:#E0E0E0;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;
+  background:var(--bg);color:var(--text);font-size:13px;padding-bottom:80px;}
+/* SPLASH */
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#1F3864,#2E75B6,#1a237e);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s;}
+#splash.hidden{opacity:0;pointer-events:none;}
+.sp-emoji{font-size:64px;animation:bob 1s ease-in-out infinite alternate;}
+.sp-title{color:#fff;font-size:22px;font-weight:800;margin-top:16px;}
+.sp-sub{color:rgba(255,255,255,.75);font-size:12px;margin-top:6px;}
+.sp-bar{width:200px;height:4px;background:rgba(255,255,255,.2);border-radius:10px;margin-top:24px;overflow:hidden;}
+.sp-fill{height:100%;background:var(--accent);border-radius:10px;width:0;transition:width 2s ease;}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+/* HEADER */
+.hdr{background:linear-gradient(135deg,var(--navy),var(--blue));padding:14px 16px 10px;
+  position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.15);}
+.hdr-top{display:flex;justify-content:space-between;align-items:center;}
+.hdr-title{color:#fff;font-size:17px;font-weight:800;}
+.hdr-sub{color:rgba(255,255,255,.7);font-size:10px;margin-top:2px;}
+.hdr-badge{background:var(--accent);color:var(--navy);font-size:10px;font-weight:800;
+  padding:4px 10px;border-radius:20px;white-space:nowrap;}
+.cd-bar{margin-top:8px;background:rgba(255,255,255,.1);border-radius:10px;padding:7px 12px;
+  display:flex;justify-content:space-between;align-items:center;}
+.cd-item{text-align:center;}
+.cd-num{color:var(--accent);font-size:18px;font-weight:800;line-height:1;}
+.cd-lbl{color:rgba(255,255,255,.6);font-size:9px;margin-top:1px;text-transform:uppercase;}
+.cd-sep{color:rgba(255,255,255,.3);font-size:20px;}
+/* NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);
+  display:flex;box-shadow:0 -4px 20px rgba(0,0,0,.1);z-index:100;
+  padding-bottom:env(safe-area-inset-bottom);}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 4px 6px;
+  cursor:pointer;transition:all .2s;border:none;background:none;}
+.ni-icon{font-size:20px;line-height:1;}
+.ni-lbl{font-size:9px;color:var(--sub);margin-top:2px;font-weight:500;}
+.ni.active .ni-lbl{color:var(--blue);font-weight:700;}
+.ni.active .ni-icon{transform:scale(1.15);}
+/* SECTIONS */
+.sec{display:none;padding:12px 14px 20px;animation:fadeIn .25s ease;}
+.sec.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+/* CARDS */
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;
+  box-shadow:0 2px 10px rgba(0,0,0,.07);}
+.sec-title{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:12px;}
+/* TODAY BANNER */
+.today-strip{background:linear-gradient(135deg,#1a237e,#283593);border-radius:14px;
+  padding:14px;margin-bottom:12px;color:#fff;}
+.ts-date{font-size:11px;opacity:.7;margin-bottom:3px;}
+.ts-day-badge{display:inline-block;background:var(--accent);color:var(--navy);
+  font-size:10px;font-weight:800;padding:3px 10px;border-radius:20px;margin-bottom:6px;}
+.ts-subj{font-size:18px;font-weight:800;margin-bottom:4px;}
+.ts-vidtarget{background:rgba(255,255,255,.15);border-radius:8px;padding:6px 10px;
+  font-size:11px;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.ts-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;}
+.ts-stat{background:rgba(255,255,255,.15);border-radius:8px;padding:7px;text-align:center;}
+.ts-stat-num{font-size:17px;font-weight:800;}
+.ts-stat-lbl{font-size:9px;opacity:.75;}
+/* SCHEDULE CARDS */
+.scard{background:#fff;border-radius:12px;margin-bottom:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden;}
+.scard-hdr{padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;}
+.scard-date{min-width:48px;text-align:center;}
+.scard-dn{font-size:20px;font-weight:800;line-height:1;}
+.scard-mon{font-size:9px;color:var(--sub);text-transform:uppercase;}
+.scard-line{width:4px;height:44px;border-radius:2px;flex-shrink:0;}
+.scard-info{flex:1;min-width:0;}
+.scard-tag{font-size:9px;color:var(--sub);margin-bottom:1px;}
+.scard-subj{font-size:13px;font-weight:700;color:var(--navy);}
+.scard-topics{font-size:10px;color:var(--sub);line-height:1.4;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.scard-right{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.expand-btn{font-size:10px;color:var(--blue);background:var(--bg);border:1px solid var(--border);
+  border-radius:8px;padding:3px 8px;cursor:pointer;white-space:nowrap;}
+.scard-detail{padding:0 14px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;}
+.scard-detail.open{max-height:900px;padding:0 14px 14px;}
+/* TEST CARDS */
+.tcard{background:linear-gradient(135deg,#E65100,#FF8C00);border-radius:12px;
+  margin-bottom:8px;padding:12px 14px;color:#fff;}
+.tcard-lbl{font-size:15px;font-weight:800;}
+/* TRACKER */
+.dsel-row{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;}
+.styled-sel{flex:1;min-width:0;padding:9px 12px;border:2px solid var(--blue);
+  border-radius:10px;font-size:12px;background:#fff;color:var(--navy);font-weight:600;
+  appearance:none;}
+.save-btn{background:var(--blue);color:#fff;border:none;padding:9px 16px;
+  border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;
+  box-shadow:0 3px 10px rgba(46,117,182,.4);}
+.save-btn:active{transform:scale(.95);}
+/* VIDEO TARGET BOX */
+.vid-target-box{background:linear-gradient(135deg,#E3F2FD,#BBDEFB);border-radius:12px;
+  padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.vtb-icon{font-size:28px;}
+.vtb-info{flex:1;}
+.vtb-title{font-size:11px;font-weight:700;color:var(--navy);}
+.vtb-hrs{font-size:22px;font-weight:800;color:var(--blue);line-height:1.1;}
+.vtb-sub{font-size:10px;color:var(--sub);margin-top:2px;}
+/* TOPIC CHECKLIST */
+.topic-section{background:var(--bg);border-radius:12px;padding:12px;margin-bottom:10px;}
+.topic-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.topic-hdr-title{font-size:12px;font-weight:700;color:var(--navy);}
+.topic-pct{font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;}
+.topic-list{display:flex;flex-direction:column;gap:5px;}
+.topic-item{display:flex;align-items:flex-start;gap:8px;background:#fff;
+  border-radius:8px;padding:8px 10px;cursor:pointer;transition:all .2s;
+  border:2px solid transparent;}
+.topic-item.done{background:var(--lg);border-color:var(--dg);}
+.topic-item.backlog{background:#FFF8E1;border-color:#FFD54F;}
+.topic-cb{width:18px;height:18px;border-radius:5px;border:2px solid var(--border);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:11px;margin-top:1px;transition:all .2s;}
+.topic-item.done .topic-cb{background:var(--dg);border-color:var(--dg);color:#fff;}
+.topic-item.backlog .topic-cb{background:#FFD54F;border-color:#FFA000;color:#333;}
+.topic-text{font-size:11px;line-height:1.4;flex:1;}
+.topic-item.done .topic-text{color:var(--green);text-decoration:line-through;}
+.topic-edit-btn{font-size:10px;color:var(--blue);background:none;border:1px solid var(--blue);
+  border-radius:6px;padding:2px 7px;cursor:pointer;margin-left:4px;}
+.topics-edit-area{width:100%;border:2px solid var(--blue);border-radius:8px;
+  padding:8px;font-size:11px;resize:vertical;font-family:inherit;margin-top:6px;}
+/* BACKLOG */
+.backlog-section{background:#FFF8E1;border-radius:12px;padding:12px;margin-bottom:10px;
+  border:2px solid #FFD54F;}
+.backlog-hdr{font-size:12px;font-weight:700;color:#E65100;margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;}
+.backlog-item{display:flex;align-items:center;gap:8px;background:#fff;
+  border-radius:8px;padding:7px 10px;margin-bottom:5px;font-size:11px;}
+.backlog-subj{font-size:10px;color:var(--sub);font-weight:600;}
+.bl-done-btn{font-size:10px;background:var(--dg);color:#fff;border:none;
+  border-radius:6px;padding:3px 8px;cursor:pointer;margin-left:auto;}
+/* Q BOXES */
+.q-box{background:var(--bg);border-radius:12px;padding:12px;margin-bottom:10px;}
+.q-box-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.q-box-title{font-size:12px;font-weight:700;color:var(--navy);}
+.q-badge{font-size:10px;padding:3px 8px;border-radius:10px;font-weight:600;}
+.bg-green{background:var(--lg);color:var(--green);}
+.bg-orange{background:var(--lo);color:var(--orange);}
+.bg-red{background:var(--lr);color:var(--red);}
+.inp-row{display:flex;align-items:center;gap:7px;margin-bottom:6px;}
+.q-inp{width:64px;padding:6px 8px;border:2px solid var(--border);border-radius:8px;
+  font-size:14px;font-weight:700;text-align:center;transition:border-color .2s;}
+.q-inp:focus{outline:none;border-color:var(--blue);}
+.q-of{font-size:11px;color:var(--sub);}
+.q-tgt{font-size:13px;font-weight:800;color:var(--navy);}
+.q-left{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;}
+.ql-done{background:var(--lg);color:var(--green);}
+.ql-close{background:var(--lt);color:var(--teal);}
+.ql-going{background:var(--lo);color:var(--orange);}
+.ql-far{background:var(--lr);color:var(--red);}
+.pbar-wrap{background:var(--border);border-radius:10px;height:6px;overflow:hidden;margin:5px 0;}
+.pbar{height:100%;border-radius:10px;transition:width .5s;background:var(--blue);}
+.pbar.g{background:var(--dg);} .pbar.o{background:var(--do);} .pbar.r{background:#EF5350;}
+.subj-tots{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.tot-b{background:#fff;border:1px solid var(--border);border-radius:8px;
+  padding:5px 9px;font-size:10px;text-align:center;}
+.tot-v{font-size:14px;font-weight:800;color:var(--navy);display:block;}
+.tot-l{color:var(--sub);font-size:9px;}
+/* CHECKS */
+.checks-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;}
+.check-pill{display:flex;align-items:center;gap:5px;background:#fff;
+  border:2px solid var(--border);border-radius:20px;padding:6px 12px;
+  cursor:pointer;font-size:11px;font-weight:600;transition:all .2s;user-select:none;}
+.check-pill.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+.check-pill input{display:none;}
+.notes-fld{width:100%;border:2px solid var(--border);border-radius:10px;
+  padding:8px;font-size:11px;resize:vertical;margin-top:10px;font-family:inherit;}
+.notes-fld:focus{outline:none;border-color:var(--blue);}
+/* MASTER */
+.ms-card{background:#fff;border-radius:12px;margin-bottom:8px;overflow:hidden;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.ms-hdr{padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;}
+.ms-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:18px;flex-shrink:0;}
+.ms-info{flex:1;}
+.ms-name{font-size:13px;font-weight:700;color:var(--navy);}
+.ms-prog{font-size:10px;color:var(--sub);margin-top:1px;}
+.ms-pct{font-size:16px;font-weight:800;}
+.ms-body{background:var(--bg);padding:0 14px;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;}
+.ms-body.open{max-height:400px;padding:0 14px 14px;}
+.ms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px;}
+.ms-stat{background:#fff;border-radius:10px;padding:8px;text-align:center;}
+.ms-sv{font-size:17px;font-weight:800;color:var(--navy);}
+.ms-sl{font-size:9px;color:var(--sub);margin-top:1px;}
+/* SUMMARY */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.sb{background:#fff;border-radius:14px;padding:14px;text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.sb-n{font-size:30px;font-weight:800;line-height:1;}
+.sb-l{font-size:10px;color:var(--sub);margin-top:3px;}
+.sb-s{font-size:10px;margin-top:2px;font-weight:600;}
+.streak-card{background:linear-gradient(135deg,#FF6F00,#FF9800);
+  border-radius:14px;padding:14px;margin-bottom:12px;color:#fff;text-align:center;}
+.streak-n{font-size:48px;font-weight:800;line-height:1;}
+.streak-l{font-size:13px;opacity:.85;margin-top:4px;}
+/* MINI TEST */
+.mt-card{border-radius:14px;margin-bottom:12px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.1);}
+.mt-hdr{padding:14px;color:#fff;}
+.mt-body{background:#fff;padding:12px 14px;}
+.mt-row{display:flex;justify-content:space-between;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--border);font-size:11px;}
+.mt-row:last-child{border-bottom:none;}
+.mt-pct-b{font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;}
+.mt-bot{background:var(--bg);padding:10px 14px;border-top:1px solid var(--border);}
+/* QUOTE */
+.quote-card{background:linear-gradient(135deg,#1a237e,#283593);
+  border-radius:14px;padding:14px;margin-bottom:12px;color:#fff;text-align:center;}
+.qt{font-size:13px;font-style:italic;line-height:1.5;opacity:.9;}
+.qa{font-size:10px;opacity:.6;margin-top:6px;}
+/* ADDON TAG */
+.addon-tag{background:#FCE4D6;border-radius:8px;padding:7px 9px;margin-bottom:8px;
+  font-size:10px;color:#BF360C;font-weight:600;}
+/* TOAST */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+  background:var(--green);color:#fff;padding:8px 20px;border-radius:20px;
+  font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;z-index:999;}
+.toast.show{opacity:1;}
+/* PROG CIRCLE */
+.pc{transform:rotate(-90deg);}
+.pc-bg{fill:none;stroke:#E0E0E0;stroke-width:3;}
+.pc-fill{fill:none;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .6s;}
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="sp-emoji">🩺</div>
+  <div class="sp-title">NEET PG 2026</div>
+  <div class="sp-sub">Yamini's Study Planner · 550+ Target</div>
+  <div class="sp-bar"><div class="sp-fill" id="spf"></div></div>
+</div>
+<div class="hdr">
+  <div class="hdr-top">
+    <div><div class="hdr-title">📚 NEET PG 2026</div>
+    <div class="hdr-sub">Core BTR 3.0 · Apr 4 – May 13 · Dr. Zainab Schedule</div></div>
+    <div class="hdr-badge" id="daysLeft">— days</div>
+  </div>
+  <div class="cd-bar">
+    <div class="cd-item"><div class="cd-num" id="cd-d">—</div><div class="cd-lbl">Days</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-item"><div class="cd-num" id="cd-h">—</div><div class="cd-lbl">Hrs</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-item"><div class="cd-num" id="cd-m">—</div><div class="cd-lbl">Min</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-item"><div class="cd-num" id="cd-s">—</div><div class="cd-lbl">Sec</div></div>
+  </div>
+</div>
+<div id="s-planner" class="sec active"><div id="todayBanner"></div>
+  <div class="sec-title">📅 Schedule Overview</div><div id="plannerList"></div></div>
+<div id="s-tracker" class="sec"><div class="sec-title">✏️ Daily Tracker</div>
+  <div class="dsel-row">
+    <select class="styled-sel" id="daySelect" onchange="loadDay()"></select>
+    <button class="save-btn" onclick="saveDay()">💾 Save</button>
+  </div>
+  <div id="trackerContent"></div></div>
+<div id="s-backlog" class="sec"><div class="sec-title">⚠️ Backlog Tracker</div>
+  <div id="backlogContent"></div></div>
+<div id="s-master" class="sec"><div class="sec-title">📊 Subject Progress</div>
+  <div id="masterContent"></div></div>
+<div id="s-minitest" class="sec"><div class="sec-title">🧪 Mini-Test Prep</div>
+  <div id="minitestContent"></div></div>
+<nav class="bnav">
+  <button class="ni active" onclick="showSec('planner',this)"><span class="ni-icon">📅</span><span class="ni-lbl">Planner</span></button>
+  <button class="ni" onclick="showSec('tracker',this)"><span class="ni-icon">✏️</span><span class="ni-lbl">Tracker</span></button>
+  <button class="ni" onclick="showSec('backlog',this)"><span class="ni-icon">⚠️</span><span class="ni-lbl">Backlog</span></button>
+  <button class="ni" onclick="showSec('master',this)"><span class="ni-icon">📊</span><span class="ni-lbl">Subjects</span></button>
+  <button class="ni" onclick="showSec('minitest',this)"><span class="ni-icon">🧪</span><span class="ni-lbl">Mini-Tests</span></button>
+</nav>
+<div class="toast" id="toast">✅ Saved!</div>
+<script>
+const EXAM=new Date("2026-08-30T09:00:00");
+const SCH=[
+  {date:"2026-04-04",subj:"Surgery",day:1,tot:3,vid:3.15,color:"#1565C0",emoji:"🔪",
+   topics:["General surgery principles","Trauma & burns management","Thyroid & parathyroid surgery"],
+   addon:null},
+  {date:"2026-04-05",subj:"Surgery",day:2,tot:3,vid:3.15,color:"#1565C0",emoji:"🔪",
+   topics:["Breast surgery","Vascular surgery","Wounds & grafts","Urology"],addon:null},
+  {date:"2026-04-06",subj:"Surgery",day:3,tot:3,vid:3.16,color:"#1565C0",emoji:"🔪",
+   topics:["GI surgery","Hepatobiliary surgery","Pancreas","Hernia","Transplant surgery"],addon:null},
+  {date:"2026-04-07",subj:"Orthopedics",day:1,tot:2,vid:2.35,color:"#4527A0",emoji:"🦴",
+   topics:["Clinical tests & signs","Nerve injuries","Fractures & dislocations","Bone infections"],addon:null},
+  {date:"2026-04-08",subj:"Orthopedics",day:2,tot:2,vid:2.34,color:"#4527A0",emoji:"🦴",
+   topics:["Spine pathologies & scoliosis","Bone tumors","Metabolic bone diseases","Paed ortho","Misc"],addon:null},
+  {date:"2026-04-09",subj:"Radiology",day:1,tot:1,vid:4.22,color:"#00695C",emoji:"🩻",
+   topics:["General radiology","GI & HBP radiology","GU radiology","Thoracic radiology","Neuroradiology","Radiotherapy & Nuclear medicine"],addon:null},
+  {date:"2026-04-10",subj:"FMT",day:1,tot:1,vid:4.25,color:"#4E342E",emoji:"⚖️",
+   topics:["Injuries & ballistics","Asphyxia","Thanatology & autopsy","Medical law","Sexual offences","Human identification","Toxicology"],addon:null},
+  {date:"2026-04-11",subj:"Biochemistry",day:1,tot:2,vid:2.75,color:"#2E7D32",emoji:"🧬",
+   topics:["Basics of metabolism","Carbohydrate metabolism & disorders","Lipid metabolism & disorders"],addon:null},
+  {date:"2026-04-12",subj:"Biochemistry",day:2,tot:2,vid:2.75,color:"#2E7D32",emoji:"🧬",
+   topics:["Protein metabolism & disorders","Minerals","Enzyme kinetics","Vitamins","Molecular biology"],addon:null},
+  {date:"2026-04-13",subj:"MINI-TEST 1",day:0,tot:0,vid:0,color:"#E65100",emoji:"🧪",
+   topics:[],isTest:true,testSubjects:["Surgery","Orthopedics","Radiology","FMT","Biochemistry"]},
+  {date:"2026-04-14",subj:"Microbiology",day:1,tot:3,vid:2.10,color:"#6A1B9A",emoji:"🦠",
+   topics:["Bacteriology – Gram positive organisms","Anti-microbials – Penicillins & Cephalosporins"],addon:null},
+  {date:"2026-04-15",subj:"Microbiology",day:2,tot:3,vid:2.10,color:"#6A1B9A",emoji:"🦠",
+   topics:["Tuberculosis & ATT","Vector-borne diseases","Mycology","Virology"],addon:null},
+  {date:"2026-04-16",subj:"Microbiology",day:3,tot:3,vid:2.09,color:"#6A1B9A",emoji:"🦠",
+   topics:["HIV & ART","Parasitology","General microbiology","Sterilisation & disinfection"],addon:null},
+  {date:"2026-04-17",subj:"Anatomy",day:1,tot:3,vid:2.01,color:"#BF360C",emoji:"🫀",
+   topics:["Neuroanatomy","Head & neck anatomy","Embryology"],addon:null},
+  {date:"2026-04-18",subj:"Anatomy",day:2,tot:3,vid:2.01,color:"#BF360C",emoji:"🫀",
+   topics:["Thorax anatomy","Upper limb","Abdomen & pelvis"],addon:null},
+  {date:"2026-04-19",subj:"Anatomy",day:3,tot:3,vid:2.02,color:"#BF360C",emoji:"🫀",
+   topics:["Lower limb","Histology & Osteology","Cadaveric sections"],addon:null},
+  {date:"2026-04-20",subj:"Psychiatry",day:1,tot:1,vid:2.88,color:"#AD1457",emoji:"🧠",
+   topics:["Basics of psychiatry","Psychotic disorders & anti-psychotics","Mood disorders & anti-depressants","Anxiety & related disorders","Childhood psychiatry","Sleep & related disorders","Misc"],addon:null},
+  {date:"2026-04-21",subj:"ENT",day:1,tot:1,vid:4.73,color:"#0277BD",emoji:"👂",
+   topics:["Ear anatomy & physiology","Pathologies of ear","Facial nerve","Paranasal sinus & nose","ENT trauma","Infections & Tonsils","Head & neck spaces","Larynx & vocal cord palsy","Oral cavity & salivary glands"],addon:null},
+  {date:"2026-04-22",subj:"MINI-TEST 2",day:0,tot:0,vid:0,color:"#E65100",emoji:"🧪",
+   topics:[],isTest:true,testSubjects:["Microbiology","Anatomy","Psychiatry","ENT"]},
+  {date:"2026-04-23",subj:"Gen Physiology",day:1,tot:1,vid:2.94,color:"#00838F",emoji:"⚗️",
+   topics:["Body fluid compartments","Nerve-muscle physiology","Basics of cell & cytoskeleton","Exercise physiology","Miscellaneous physiology"],addon:null},
+  {date:"2026-04-24",subj:"Gen Pharmacology + Immunology",day:1,tot:1,vid:2.94,color:"#00838F",emoji:"💊",
+   topics:["General pharmacology principles","ANS pharmacology","Anti-cancer drugs","Basics of immunology","Immunodeficiency disorders","Transplant immunology"],addon:null},
+  {date:"2026-04-25",subj:"Gen Pathology + Endocrine",day:1,tot:1,vid:2.94,color:"#00838F",emoji:"🔬",
+   topics:["Cell injury & death","Miscellaneous pathology","Neoplasia","Diabetes mellitus","Pituitary disorders","Adrenal disorders & carcinoid","Thyroid disorders","Parathyroid disorders"],addon:null},
+  {date:"2026-04-26",subj:"Respiratory + CVS Part 1",day:1,tot:1,vid:2.94,color:"#00838F",emoji:"🫁",
+   topics:["Respiratory physiology & spirometry","ARDS","Pleural effusion-PE-PAH","Chest infections","Asthma-COPD","ILD","Carcinoma lung","Arrhythmias & ECG","ACS & MI","JVP-pulse"],
+   addon:"📺 20 Must-Know ECG – Dr. Deepak Marwah (41 min) @ 5:00 PM"},
+  {date:"2026-04-27",subj:"CVS Part 2 + Hematology",day:1,tot:1,vid:2.94,color:"#00838F",emoji:"❤️",
+   topics:["Heart sounds & murmurs","CVS graphs & physiology","CHF","Cardiomyopathy-ARF","Dyslipidaemia","Hypertension","RBC disorders","WBC disorders","Platelet & coagulation disorders","Transfusion medicine"],addon:null},
+  {date:"2026-04-28",subj:"Neurology + Renal + GI + Rheumatology",day:1,tot:1,vid:2.94,color:"#00838F",emoji:"🧬",
+   topics:["Sensory receptors & nerve fibres","Hypothalamus/Thalamus/Memory","Basal ganglia & movement disorders","Dementia & Headache","Meningitis & Demyelination","Spinal cord lesions","Stroke","Seizures","Brain death","Renal physiology","Tubules-Diuretics","Glomerular diseases","AKI-CKD","Acid-base & electrolytes","GI physiology","IBD","Liver diseases","Viral hepatitis","Connective tissue diseases","Arthritis","Vasculitis","Myopathy"],
+   addon:"📺 Cerebellum Medicine Sat – Neurology Dr. Dilip Kumar (120 min) @ 5:00 PM"},
+  {date:"2026-04-29",subj:"Dermatology",day:1,tot:1,vid:3.43,color:"#558B2F",emoji:"🩹",
+   topics:["Basics of skin","Papulosquamous disorders","Infections including leprosy","Alopecia","STI","Vesico-bullous disorders","Dermatitis & acne","Pigmentation disorders","Skin malignancies","Misc"],addon:null},
+  {date:"2026-04-30",subj:"Anesthesia",day:1,tot:1,vid:2.80,color:"#37474F",emoji:"😴",
+   topics:["Airway & instruments","Pharmacology in anaesthesia","Regional anaesthesia & capnography","Pre-op assessment","Mechanical ventilation","BLS-ACLS-NRP"],addon:null},
+  {date:"2026-05-01",subj:"MINI-TEST 3",day:0,tot:0,vid:0,color:"#E65100",emoji:"🧪",
+   topics:[],isTest:true,
+   testSubjects:["Gen Physiology","Gen Pharmacology + Immunology","Gen Pathology + Endocrine","Respiratory + CVS Part 1","CVS Part 2 + Hematology","Neurology + Renal + GI + Rheumatology","Dermatology","Anesthesia"]},
+  {date:"2026-05-02",subj:"PSM",day:1,tot:3,vid:2.01,color:"#1B5E20",emoji:"🌍",
+   topics:["Epidemiology – concepts & study designs","Biostatistics – measures & tests"],
+   addon:"📺 LRR PSM Dr. Neha Taneja Part 1 (PrepLadder ~120 min) @ 5:00 PM"},
+  {date:"2026-05-03",subj:"PSM",day:2,tot:3,vid:2.01,color:"#1B5E20",emoji:"🌍",
+   topics:["Vaccines & immunisation schedule","Demography & vital statistics","Nutrition & nutritional disorders","Health programs"],
+   addon:"📺 LRR PSM Dr. Neha Taneja Part 2 (PrepLadder ~120 min) @ 5:00 PM"},
+  {date:"2026-05-04",subj:"PSM",day:3,tot:3,vid:2.01,color:"#1B5E20",emoji:"🌍",
+   topics:["Environment & occupational health","National health programs","Miscellaneous PSM"],addon:null},
+  {date:"2026-05-05",subj:"Ophthalmology",day:1,tot:2,vid:2.49,color:"#0D47A1",emoji:"👁️",
+   topics:["Cornea & sclera","Lens & Cataract","Uveitis","Glaucoma","Neuro-ophthalmology"],addon:null},
+  {date:"2026-05-06",subj:"Ophthalmology",day:2,tot:2,vid:2.48,color:"#0D47A1",emoji:"👁️",
+   topics:["Retinal disorders","Conjunctiva & orbit","Squint","Refractive errors"],addon:null},
+  {date:"2026-05-07",subj:"Pediatrics",day:1,tot:1,vid:4.90,color:"#F57F17",emoji:"👶",
+   topics:["Neonatology","Growth & nutrition","Genetics","Congenital heart diseases","CF & Pneumonia","Paediatric GI disorders","Miscellaneous","Developmental milestones"],addon:null},
+  {date:"2026-05-08",subj:"OBG",day:1,tot:3,vid:3.02,color:"#880E4F",emoji:"🤰",
+   topics:["Anatomy & prolapse","Menstrual physiology","Mullerian anomalies & Infertility","Amenorrhea & DSD","AUB","Endometriosis & PCOD"],addon:null},
+  {date:"2026-05-09",subj:"OBG",day:2,tot:3,vid:3.02,color:"#880E4F",emoji:"🤰",
+   topics:["Uro-gynaecology","Gyne-oncology","Contraception","Basics of obstetrics","Early pregnancy complications","Medical diseases in pregnancy"],
+   addon:"📺 Dr. Sakshi Arora ATP 4.0 – Gynaecology Part 1 (259 min) @ 5:00 PM"},
+  {date:"2026-05-10",subj:"OBG",day:3,tot:3,vid:3.03,color:"#880E4F",emoji:"🤰",
+   topics:["Twin pregnancy","Rh isoimmunisation","IUGR","Placenta & APH","Fetal monitoring","Pelvis-Skull","Labour & complications"],addon:null},
+  {date:"2026-05-11",subj:"MINI-TEST 4",day:0,tot:0,vid:0,color:"#E65100",emoji:"🧪",
+   topics:[],isTest:true,testSubjects:["PSM","Ophthalmology","Pediatrics","OBG"]},
+  {date:"2026-05-12",subj:"Buffer Day",day:0,tot:0,vid:0,color:"#2E7D32",emoji:"📚",
+   topics:["Clear all pending PYQs","Revise weak areas from mini-tests","Backlog topics clearance"],isBuffer:true},
+  {date:"2026-05-13",subj:"MOCK GT",day:0,tot:0,vid:0,color:"#BF360C",emoji:"🏆",
+   topics:["Full-length NEET PG mock exam"],isMock:true},
+];
+const PYQ={
+  "Surgery":211,"Orthopedics":84,"Radiology":66,"FMT":101,"Biochemistry":144,
+  "Microbiology":181,"Anatomy":134,"Psychiatry":58,"ENT":87,
+  "Gen Physiology":24,"Gen Pharmacology + Immunology":54,"Gen Pathology + Endocrine":99,
+  "Respiratory + CVS Part 1":111,"CVS Part 2 + Hematology":138,
+  "Neurology + Renal + GI + Rheumatology":186,
+  "Dermatology":72,"Anesthesia":47,"PSM":174,"Ophthalmology":97,"Pediatrics":98,"OBG":217
+};
+const QB={
+  "Surgery":428,"Orthopedics":207,"Radiology":157,"FMT":192,"Biochemistry":295,
+  "Microbiology":370,"Anatomy":307,"Psychiatry":170,"ENT":206,
+  "Gen Physiology":77,"Gen Pharmacology + Immunology":147,"Gen Pathology + Endocrine":215,
+  "Respiratory + CVS Part 1":233,"CVS Part 2 + Hematology":279,
+  "Neurology + Renal + GI + Rheumatology":443,
+  "Dermatology":172,"Anesthesia":129,"PSM":370,"Ophthalmology":207,"Pediatrics":214,"OBG":408
+};
+const QUOTES=[
+  "The expert in anything was once a beginner. Keep going, Yamini. 🌟",
+  "550+ is not a dream. It's a plan executed daily. 💪",
+  "Every PYQ done today is a mark secured on Aug 30. ✅",
+  "You chose this. Now dominate it. 🔥",
+  "Consistency beats intensity. Show up every single day. 📅",
+  "Your future patients deserve a doctor who studied like this. 🩺",
+  "Hard days build strong doctors. Keep pushing. 💙",
+];
+function pyqT(s,d){return Math.max(15,Math.round((PYQ[s]||0)/Math.max(1,d)));}
+function qbT(s,d){return Math.max(15,Math.round((QB[s]||0)/(Math.max(1,d)*2)));}
+function fdate(d){return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"2-digit",month:"short"});}
+function bc(p){return p>=80?"g":p>=40?"o":"r";}
+function ql(l,t){return l<=0?"ql-done":l<=2?"ql-close":l<=t*.3?"ql-going":"ql-far";}
+// STORAGE
+function ld(){try{return JSON.parse(localStorage.getItem("neetpg_v6")||"{}");}catch{return {};}}
+function sv(d){localStorage.setItem("neetpg_v6",JSON.stringify(d));}
+let D=ld();
+// INIT
+window.addEventListener("load",()=>{
+  setTimeout(()=>{document.getElementById("spf").style.width="100%";},50);
+  setTimeout(()=>{document.getElementById("splash").classList.add("hidden");init();},2200);
+});
+function init(){
+  startCD(); renderPlanner(); popSel(); renderBacklog(); renderMaster(); renderMT();
+  const dl=Math.floor((EXAM-new Date())/86400000);
+  document.getElementById("daysLeft").textContent=dl+" days";
+}
+function startCD(){
+  function tick(){
+    const diff=EXAM-new Date(); if(diff<=0)return;
+    const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),
+          m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+    document.getElementById("cd-d").textContent=d;
+    document.getElementById("cd-h").textContent=String(h).padStart(2,"0");
+    document.getElementById("cd-m").textContent=String(m).padStart(2,"0");
+    document.getElementById("cd-s").textContent=String(s).padStart(2,"0");
+  }
+  tick(); setInterval(tick,1000);
+}
+function showSec(n,btn){
+  document.querySelectorAll(".sec").forEach(s=>s.classList.remove("active"));
+  document.querySelectorAll(".ni").forEach(b=>b.classList.remove("active"));
+  document.getElementById("s-"+n).classList.add("active");
+  btn.classList.add("active");
+  if(n==="backlog")renderBacklog();
+  if(n==="master")renderMaster();
+  if(n==="minitest")renderMT();
+}
+// ── PLANNER ──────────────────────────────────────────────────────────────
+function renderPlanner(){
+  const today=new Date().toISOString().split("T")[0];
+  const te=SCH.find(s=>s.date===today);
+  let banner="";
+  if(te&&!te.isTest&&!te.isBuffer&&!te.isMock){
+    const sv2=D[te.date]||{};
+    const p=pyqT(te.subj,te.tot),q=qbT(te.subj,te.tot);
+    const pd=sv2.pyq_done||0,qd=sv2.qb_done||0;
+    const topics=sv2.custom_topics||te.topics;
+    const done_t=(sv2.topics_done||[]).length,total_t=topics.length;
+    banner=`<div class="today-strip">
+      <div class="ts-date">TODAY · ${fdate(te.date)}</div>
+      <span class="ts-day-badge">Day ${te.day} / ${te.tot}</span>
+      <div class="ts-subj">${te.emoji} ${te.subj}</div>
+      <div class="ts-vidtarget">📺 <strong>BTR Video Target: ${te.vid}h</strong>&nbsp;· Pause freely · Your discretion on pace</div>
+      ${te.addon?`<div class="addon-tag">⭐ ${te.addon}</div>`:""}
+      <div class="ts-stats">
+        <div class="ts-stat"><div class="ts-stat-num">${pd}/${p}</div><div class="ts-stat-lbl">PYQs today</div></div>
+        <div class="ts-stat"><div class="ts-stat-num">${qd}/${q}</div><div class="ts-stat-lbl">QBank today</div></div>
+        <div class="ts-stat"><div class="ts-stat-num">${done_t}/${total_t}</div><div class="ts-stat-lbl">Topics done</div></div>
+      </div>
+    </div>`;
+  }else if(te&&te.isTest){
+    banner=`<div class="tcard" style="margin-bottom:12px;">
+      <div class="tcard-lbl">🧪 ${te.subj} TODAY!</div>
+      <div style="font-size:11px;opacity:.85;margin-top:4px;">Subjects: ${te.testSubjects.join(" · ")}</div>
+      <div style="font-size:12px;font-weight:800;margin-top:8px;">🎯 Target: 70%+ (≥105/150)</div>
+    </div>`;
+  }
+  document.getElementById("todayBanner").innerHTML=banner;
+  const q=QUOTES[Math.floor(Date.now()/86400000)%QUOTES.length];
+  let list=`<div class="quote-card"><div class="qt">"${q}"</div></div>`;
+  SCH.forEach((s,i)=>{
+    const dt=new Date(s.date+"T12:00:00");
+    const dn=dt.getDate(),mon=dt.toLocaleDateString("en-GB",{month:"short"});
+    const isT=s.date===today,isPast=s.date<today;
+    const sv2=D[s.date]||{};
+    if(s.isTest||s.isBuffer||s.isMock){
+      const tc=s.isTest?"linear-gradient(135deg,#E65100,#FF8C00)":s.isMock?"linear-gradient(135deg,#BF360C,#E53935)":"linear-gradient(135deg,#2E7D32,#43A047)";
+      const sc=sv2.mt_score;const pct=sc?Math.round(sc/150*100):null;
+      list+=`<div class="tcard" style="background:${tc};${isT?"box-shadow:0 0 0 3px gold;":""}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div><div class="tcard-lbl">${s.emoji} ${s.subj}</div>
+          <div style="font-size:10px;opacity:.8;margin-top:2px;">${fdate(s.date)}${isT?" · TODAY 🔔":""}</div>
+          <div style="font-size:10px;opacity:.75;margin-top:4px;">${s.isTest?"Subjects: "+(s.testSubjects||[]).join(" · "):s.topics.join(" · ")}</div></div>
+          ${pct!==null?`<div style="background:rgba(255,255,255,.2);border-radius:10px;padding:7px 10px;text-align:center;min-width:56px;">
+            <div style="font-size:20px;font-weight:800;">${pct}%</div>
+            <div style="font-size:9px;opacity:.8;">${pct>=70?"✅ Pass":"❌ <70%"}</div></div>`:""}
+        </div></div>`;
+      return;
+    }
+    const pt=pyqT(s.subj,s.tot),qt2=qbT(s.subj,s.tot);
+    const pd=sv2.pyq_done||0,qd=sv2.qb_done||0;
+    const topics=sv2.custom_topics||s.topics;
+    const doneT=(sv2.topics_done||[]).filter(t=>topics.includes(t)).length;
+    const totalT=topics.length;
+    const qProg=Math.min(100,Math.round((pd/pt+qd/qt2)/2*100));
+    const tProg=totalT>0?Math.min(100,Math.round(doneT/totalT*100)):0;
+    const overall=Math.round((qProg+tProg)/2);
+    const oc=overall>=80?"#4CAF50":overall>=40?"#FF9800":"#2196F3";
+    list+=`<div class="scard" style="${isT?"box-shadow:0 0 0 3px "+s.color+",0 4px 16px rgba(0,0,0,.12);":""}${isPast&&overall>0?"opacity:.85;":""}">
+      <div class="scard-hdr" onclick="toggleD(${i})">
+        <div class="scard-date"><div class="scard-dn" style="color:${s.color}">${dn}</div><div class="scard-mon">${mon}</div></div>
+        <div class="scard-line" style="background:${s.color}"></div>
+        <div class="scard-info">
+          <div class="scard-tag">${isT?"🔔 TODAY · ":isPast&&overall>0?"✅ ":""}Day ${s.day}/${s.tot} · 📺 ${s.vid}h video</div>
+          <div class="scard-subj">${s.emoji} ${s.subj}</div>
+          <div class="scard-topics">${topics.join(" · ")}</div>
+          ${s.addon?`<div style="font-size:9px;color:#BF360C;font-weight:600;margin-top:2px;">⭐ Add-on today</div>`:""}
+        </div>
+        <div class="scard-right">
+          <svg width="40" height="40" viewBox="0 0 36 36" class="pc">
+            <circle class="pc-bg" cx="18" cy="18" r="15.9"/>
+            <circle class="pc-fill" cx="18" cy="18" r="15.9" stroke="${oc}"
+              stroke-dasharray="${overall} ${100-overall}" stroke-dashoffset="0"/>
+            <text x="18" y="22" text-anchor="middle" style="font-size:8px;font-weight:800;fill:${oc};transform:rotate(90deg) translate(0,-36px)">${overall}%</text>
+          </svg>
+          <button class="expand-btn" id="eb${i}">▼ More</button>
+        </div>
+      </div>
+      <div class="scard-detail" id="det${i}">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;">
+          <div style="background:#E3F2FD;border-radius:8px;padding:7px;text-align:center;">
+            <div style="font-size:15px;font-weight:800;color:#1565C0;">${s.vid}h</div>
+            <div style="font-size:9px;color:#1565C0;">Video target</div></div>
+          <div style="background:var(--lg);border-radius:8px;padding:7px;text-align:center;">
+            <div style="font-size:15px;font-weight:800;color:var(--green);">${pt}</div>
+            <div style="font-size:9px;color:var(--green);">PYQ target</div></div>
+          <div style="background:var(--lo);border-radius:8px;padding:7px;text-align:center;">
+            <div style="font-size:15px;font-weight:800;color:var(--orange);">${qt2}</div>
+            <div style="font-size:9px;color:var(--orange);">QB target</div></div>
+        </div>
+        ${s.addon?`<div class="addon-tag">⭐ ${s.addon}</div>`:""}
+        <div style="font-size:10px;color:var(--sub);margin-bottom:5px;font-weight:600;">📝 TOPICS (${doneT}/${totalT} done)</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          ${topics.map(t=>{
+            const done=(sv2.topics_done||[]).includes(t);
+            return `<div style="display:flex;align-items:center;gap:7px;background:${done?"var(--lg)":"var(--bg)"};border-radius:7px;padding:6px 8px;">
+              <div style="width:14px;height:14px;border-radius:4px;background:${done?"var(--dg)":"var(--border)"};flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;">${done?"✓":""}</div>
+              <span style="font-size:11px;${done?"text-decoration:line-through;color:var(--green);":""}">${t}</span>
+            </div>`;
+          }).join("")}
+        </div>
+        <div style="margin-top:8px;font-size:10px;color:var(--sub);">💡 To update topics or mark done → go to ✏️ Tracker tab</div>
+      </div>
+    </div>`;
+  });
+  document.getElementById("plannerList").innerHTML=list;
+}
+function toggleD(i){
+  const d=document.getElementById("det"+i),b=document.getElementById("eb"+i);
+  d.classList.toggle("open");b.textContent=d.classList.contains("open")?"▲ Close":"▼ More";
+}
+// ── TRACKER ──────────────────────────────────────────────────────────────
+function popSel(){
+  const sel=document.getElementById("daySelect");
+  const today=new Date().toISOString().split("T")[0];
+  SCH.forEach((s,i)=>{
+    const o=document.createElement("option");
+    o.value=i;
+    o.text=s.isTest||s.isBuffer||s.isMock
+      ?`${fdate(s.date)} — ${s.emoji} ${s.subj}`
+      :`${fdate(s.date)} — ${s.emoji} ${s.subj} Day ${s.day}/${s.tot}`;
+    if(s.date===today)o.selected=true;
+    sel.appendChild(o);
+  });
+  loadDay();
+}
+function loadDay(){
+  const idx=parseInt(document.getElementById("daySelect").value);
+  const s=SCH[idx];const key=s.date;const sv2=D[key]||{};
+  const div=document.getElementById("trackerContent");
+  if(s.isTest){
+    const sc=sv2.mt_score||"";const pct=sc?Math.round(sc/150*100):null;
+    div.innerHTML=`<div class="card" style="border-left:4px solid #E65100;">
+      <div style="font-size:15px;font-weight:800;color:#C62828;margin-bottom:6px;">${s.emoji} ${s.subj}</div>
+      <div style="font-size:11px;color:var(--sub);margin-bottom:12px;">Subjects: ${(s.testSubjects||[]).join(" · ")}</div>
+      <div style="margin-bottom:10px;">
+        <div style="font-size:11px;font-weight:700;margin-bottom:6px;">📊 Your Score</div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <input type="number" id="mt_sc_${key}" class="q-inp" style="width:80px"
+            placeholder="e.g. 112" value="${sc}" oninput="updMT('${key}')">
+          <span style="font-size:11px;color:var(--sub);">/ 150</span>
+          <span id="mt_pct_${key}" style="font-size:18px;font-weight:800;color:${pct&&pct>=70?"var(--green)":"var(--red)"}">${pct!==null?pct+"%":""}</span>
+          ${pct!==null?`<span>${pct>=70?"✅":"❌"}</span>`:""}
+        </div>
+        ${pct!==null?`<div class="pbar-wrap"><div class="pbar ${pct>=70?"g":"r"}" style="width:${pct}%"></div></div>
+        <div style="font-size:10px;color:var(--sub);">Target: 105/150 = 70%</div>`:""}
+      </div>
+      <div><div style="font-size:11px;font-weight:700;margin-bottom:4px;">📌 Weak topics:</div>
+        <textarea class="notes-fld" id="mt_wk_${key}" rows="3"
+          placeholder="Topics where marks dropped…">${sv2.mt_weak||""}</textarea></div>
+      <button class="save-btn" style="margin-top:10px;width:100%" onclick="saveDay()">💾 Save</button></div>`;
+    return;
+  }
+  if(s.isBuffer||s.isMock){
+    div.innerHTML=`<div class="card"><div style="font-size:15px;font-weight:800;margin-bottom:6px;">${s.emoji} ${s.subj}</div>
+      <textarea class="notes-fld" id="notes_${key}" rows="4" placeholder="Notes…">${sv2.notes||""}</textarea>
+      <button class="save-btn" style="margin-top:10px;width:100%" onclick="saveDay()">💾 Save</button></div>`;
+    return;
+  }
+  const topics=sv2.custom_topics||s.topics;
+  const doneT=sv2.topics_done||[];
+  const doneTcount=doneT.filter(t=>topics.includes(t)).length;
+  const topicPct=topics.length>0?Math.min(100,Math.round(doneTcount/topics.length*100)):0;
+  const pt=pyqT(s.subj,s.tot),qt=qbT(s.subj,s.tot);
+  const pd=sv2.pyq_done||0,qd=sv2.qb_done||0;
+  const pool_p=PYQ[s.subj]||0,pool_q=QB[s.subj]||0;
+  let cp=0,cq=0;
+  SCH.filter(x=>x.subj===s.subj&&!x.isTest&&!x.isBuffer&&!x.isMock).forEach(x=>{
+    const dx=D[x.date]||{};cp+=parseInt(dx.pyq_done)||0;cq+=parseInt(dx.qb_done)||0;
+  });
+  const pyqL=Math.max(0,pt-pd),qbL=Math.max(0,qt-qd);
+  const pp=pool_p>0?Math.min(100,Math.round(cp/pool_p*100)):0;
+  const qp=pool_q>0?Math.min(100,Math.round(cq/pool_q*100)):0;
+  const pdp=Math.min(100,Math.round(pd/pt*100)),qdp=Math.min(100,Math.round(qd/qt*100));
+  const editing=sv2.editing_topics||false;
+  div.innerHTML=`<div class="card" style="border-left:4px solid ${s.color};">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+      <div>
+        <div style="font-size:16px;font-weight:800;color:var(--navy);">${s.emoji} ${s.subj}</div>
+        <div style="font-size:10px;color:var(--sub);">Day ${s.day}/${s.tot} · ${fdate(s.date)}</div>
+      </div>
+      <div style="background:${s.color}22;border-radius:10px;padding:7px 11px;text-align:center;">
+        <div style="font-size:18px;font-weight:800;color:${s.color};" id="ovpct_${key}">${Math.round((pdp+qdp+topicPct)/3)}%</div>
+        <div style="font-size:9px;color:var(--sub);">overall</div>
+      </div>
+    </div>
+    <!-- VIDEO TARGET -->
+    <div class="vid-target-box">
+      <div class="vtb-icon">📺</div>
+      <div class="vtb-info">
+        <div class="vtb-title">BTR VIDEO TARGET TODAY</div>
+        <div class="vtb-hrs">${s.vid} hours</div>
+        <div class="vtb-sub">How you manage this 6h study slot is your discretion</div>
+      </div>
+    </div>
+    ${s.addon?`<div class="addon-tag">⭐ ${s.addon}</div>`:""}
+    <!-- TOPIC CHECKLIST -->
+    <div class="topic-section">
+      <div class="topic-hdr">
+        <div class="topic-hdr-title">📝 Topics Checklist (${doneTcount}/${topics.length})</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="topic-pct" style="background:${topicPct>=80?"var(--lg)":topicPct>=40?"var(--lo)":"var(--lr)"};color:${topicPct>=80?"var(--green)":topicPct>=40?"var(--orange)":"var(--red)"};">${topicPct}%</span>
+          <button class="topic-edit-btn" onclick="toggleEdit('${key}')">✏️ Edit</button>
+        </div>
+      </div>
+      <div class="pbar-wrap"><div class="pbar ${bc(topicPct)}" id="tbar_${key}" style="width:${topicPct}%"></div></div>
+      <div id="topic_edit_${key}" style="display:${editing?"block":"none"};margin-bottom:8px;">
+        <div style="font-size:10px;color:var(--sub);margin-bottom:4px;">Edit topics (one per line):</div>
+        <textarea class="topics-edit-area" id="te_${key}" rows="6">${topics.join("\n")}</textarea>
+        <button class="save-btn" style="margin-top:6px;font-size:11px;padding:6px 14px" onclick="saveTopics('${key}','${s.date}')">Save Topics</button>
+      </div>
+      <div class="topic-list" id="tlist_${key}">
+        ${topics.map((t,ti)=>{
+          const isDone=doneT.includes(t);
+          return `<div class="topic-item ${isDone?"done":""}" id="ti_${key}_${ti}" onclick="toggleTopic('${key}','${t}',${ti})">
+            <div class="topic-cb">${isDone?"✓":""}</div>
+            <span class="topic-text">${t}</span>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>
+    <!-- PYQ BOX -->
+    <div class="q-box">
+      <div class="q-box-hdr">
+        <div class="q-box-title">📝 PYQs</div>
+        <div class="q-badge ${pyqL<=0?"bg-green":"bg-orange"}" id="pyq_badge_${key}">${pyqL<=0?"✅ Done!":pyqL+" left"}</div>
+      </div>
+      <div class="inp-row">
+        <input type="number" class="q-inp" id="pyq_${key}" min="0" value="${pd}"
+          oninput="liveUpd('${key}','${s.subj}',${s.tot})">
+        <span class="q-of">done /</span><span class="q-tgt">${pt}</span><span class="q-of">target</span>
+      </div>
+      <div class="pbar-wrap"><div class="pbar ${bc(pdp)}" id="pyq_bar_${key}" style="width:${pdp}%"></div></div>
+      <div class="subj-tots">
+        <div class="tot-b"><span class="tot-v">${pool_p}</span><span class="tot-l">Pool</span></div>
+        <div class="tot-b"><span class="tot-v" id="pc_${key}">${cp}</span><span class="tot-l">Done total</span></div>
+        <div class="tot-b"><span class="tot-v" id="pl_${key}" style="color:${Math.max(0,pool_p-cp)>0?"var(--orange)":"var(--green)"}">${Math.max(0,pool_p-cp)}</span><span class="tot-l">Subj left</span></div>
+        <div class="tot-b"><span class="tot-v" id="pp_${key}">${pp}%</span><span class="tot-l">Subj done</span></div>
+      </div>
+      <div class="pbar-wrap"><div class="pbar ${bc(pp)}" id="pyq_tbar_${key}" style="width:${pp}%"></div></div>
+    </div>
+    <!-- QB BOX -->
+    <div class="q-box">
+      <div class="q-box-hdr">
+        <div class="q-box-title">📊 QBank</div>
+        <div class="q-badge ${qbL<=0?"bg-green":"bg-orange"}" id="qb_badge_${key}">${qbL<=0?"✅ Done!":qbL+" left"}</div>
+      </div>
+      <div class="inp-row">
+        <input type="number" class="q-inp" id="qb_${key}" min="0" value="${qd}"
+          oninput="liveUpd('${key}','${s.subj}',${s.tot})">
+        <span class="q-of">done /</span><span class="q-tgt">${qt}</span><span class="q-of">target</span>
+      </div>
+      <div class="pbar-wrap"><div class="pbar ${bc(qdp)}" id="qb_bar_${key}" style="width:${qdp}%"></div></div>
+      <div class="subj-tots">
+        <div class="tot-b"><span class="tot-v">${pool_q}</span><span class="tot-l">Pool</span></div>
+        <div class="tot-b"><span class="tot-v" id="qc_${key}">${cq}</span><span class="tot-l">Done total</span></div>
+        <div class="tot-b"><span class="tot-v" id="ql2_${key}" style="color:${Math.max(0,pool_q-cq)>0?"var(--orange)":"var(--green)"}">${Math.max(0,pool_q-cq)}</span><span class="tot-l">Subj left</span></div>
+        <div class="tot-b"><span class="tot-v" id="qp_${key}">${qp}%</span><span class="tot-l">Subj done</span></div>
+      </div>
+      <div class="pbar-wrap"><div class="pbar ${bc(qp)}" id="qb_tbar_${key}" style="width:${qp}%"></div></div>
+    </div>
+    <!-- CHECKS -->
+    <div class="checks-row">
+      <label class="check-pill ${sv2.ar?"on":""}" onclick="togPill(this,'ar_${key}')"><input type="checkbox" id="ar_${key}" ${sv2.ar?"checked":""}>🧠 Active Recall</label>
+      <label class="check-pill ${sv2.call?"on":""}" onclick="togPill(this,'call_${key}')"><input type="checkbox" id="call_${key}" ${sv2.call?"checked":""}>📞 Study Call</label>
+      <label class="check-pill ${sv2.w2?"on":""}" onclick="togPill(this,'w2_${key}')"><input type="checkbox" id="w2_${key}" ${sv2.w2?"checked":""}>🔁 W2 Done</label>
+    </div>
+    <textarea class="notes-fld" id="notes_${key}" rows="2"
+      placeholder="Wrong Q topics · Add to BTR notes…">${sv2.notes||""}</textarea>
+    <button class="save-btn" style="margin-top:10px;width:100%" onclick="saveDay()">💾 Save Progress</button>
+  </div>`;
+}
+function togPill(el,id){el.classList.toggle("on");document.getElementById(id).checked=el.classList.contains("on");}
+function toggleEdit(key){
+  const idx=parseInt(document.getElementById("daySelect").value);
+  const s=SCH[idx];const sv2=D[key]||{};
+  sv2.editing_topics=!sv2.editing_topics;D[key]=sv2;
+  document.getElementById("topic_edit_"+key).style.display=sv2.editing_topics?"block":"none";
+}
+function saveTopics(key,date2){
+  const ta=document.getElementById("te_"+key);if(!ta)return;
+  const topics=ta.value.split("\n").map(t=>t.trim()).filter(t=>t.length>0);
+  if(!D[key])D[key]={};
+  D[key].custom_topics=topics;
+  D[key].editing_topics=false;
+  sv(D);showToast();loadDay();renderPlanner();
+}
+function toggleTopic(key,topic,ti){
+  if(!D[key])D[key]={};
+  const done=D[key].topics_done||[];
+  const idx2=done.indexOf(topic);
+  if(idx2>=0)done.splice(idx2,1);else done.push(topic);
+  D[key].topics_done=done;
+  sv(D);
+  // Update UI
+  const idx3=parseInt(document.getElementById("daySelect").value);
+  const s=SCH[idx3];const sv2=D[key]||{};
+  const topics=sv2.custom_topics||s.topics;
+  const doneCt=done.filter(t=>topics.includes(t)).length;
+  const pct=topics.length>0?Math.min(100,Math.round(doneCt/topics.length*100)):0;
+  const bar=document.getElementById("tbar_"+key);
+  if(bar){bar.style.width=pct+"%";bar.className="pbar "+bc(pct);}
+  const el=document.getElementById("ti_"+key+"_"+ti);
+  if(el){el.className="topic-item "+(done.includes(topic)?"done":"");
+    el.querySelector(".topic-cb").textContent=done.includes(topic)?"✓":"";
+    el.querySelector(".topic-text").style.cssText=done.includes(topic)?"text-decoration:line-through;color:var(--green);":"";}
+  const hdr=el?.closest(".topic-section")?.querySelector(".topic-pct");
+  if(hdr){hdr.textContent=pct+"%";}
+  const oh=document.querySelector(".topic-hdr-title");
+  if(oh)oh.textContent=`📝 Topics Checklist (${doneCt}/${topics.length})`;
+  // Update overall pct
+  updOverall(key,s.subj,s.tot);
+  renderPlanner();
+}
+function liveUpd(key,subj,totDays){
+  const pd=parseInt(document.getElementById("pyq_"+key)?.value)||0;
+  const qd=parseInt(document.getElementById("qb_"+key)?.value)||0;
+  if(!D[key])D[key]={};D[key].pyq_done=pd;D[key].qb_done=qd;
+  const pt=pyqT(subj,totDays),qt=qbT(subj,totDays);
+  const pp2=PYQ[subj]||0,qp2=QB[subj]||0;
+  let cp=0,cq=0;
+  SCH.filter(x=>x.subj===subj&&!x.isTest&&!x.isBuffer&&!x.isMock).forEach(x=>{
+    const dx=D[x.date]||{};cp+=parseInt(dx.pyq_done)||0;cq+=parseInt(dx.qb_done)||0;
+  });
+  const pyqL=Math.max(0,pt-pd),qbL=Math.max(0,qt-qd);
+  const pp=pp2>0?Math.min(100,Math.round(cp/pp2*100)):0;
+  const qp=qp2>0?Math.min(100,Math.round(cq/qp2*100)):0;
+  const pdp=Math.min(100,Math.round(pd/pt*100)),qdp=Math.min(100,Math.round(qd/qt*100));
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const setW=(id,w,c)=>{const e=document.getElementById(id);if(e){e.style.width=w+"%";e.className="pbar "+c;}};
+  set("pyq_badge_"+key,pyqL<=0?"✅ Done!":pyqL+" left");
+  set("qb_badge_"+key,qbL<=0?"✅ Done!":qbL+" left");
+  setW("pyq_bar_"+key,pdp,bc(pdp));setW("qb_bar_"+key,qdp,bc(qdp));
+  set("pc_"+key,cp);set("qc_"+key,cq);
+  set("pl_"+key,Math.max(0,pp2-cp));set("ql2_"+key,Math.max(0,qp2-cq));
+  set("pp_"+key,pp+"%");set("qp_"+key,qp+"%");
+  setW("pyq_tbar_"+key,pp,bc(pp));setW("qb_tbar_"+key,qp,bc(qp));
+  updOverall(key,subj,totDays);
+}
+function updOverall(key,subj,totDays){
+  const pd=parseInt(document.getElementById("pyq_"+key)?.value)||0;
+  const qd=parseInt(document.getElementById("qb_"+key)?.value)||0;
+  const pt=pyqT(subj,totDays),qt=qbT(subj,totDays);
+  const sv2=D[key]||{};
+  const idx3=SCH.findIndex(s=>s.date===key);
+  const s=idx3>=0?SCH[idx3]:null;
+  const topics=sv2.custom_topics||(s?s.topics:[]);
+  const doneT=(sv2.topics_done||[]).filter(t=>topics.includes(t)).length;
+  const tp=topics.length>0?Math.min(100,Math.round(doneT/topics.length*100)):0;
+  const pdp=Math.min(100,Math.round(pd/pt*100)),qdp=Math.min(100,Math.round(qd/qt*100));
+  const ov=Math.round((pdp+qdp+tp)/3);
+  const el=document.getElementById("ovpct_"+key);if(el)el.textContent=ov+"%";
+}
+function updMT(key){
+  const v=parseInt(document.getElementById("mt_sc_"+key)?.value)||0;
+  const pct=Math.round(v/150*100);
+  const el=document.getElementById("mt_pct_"+key);
+  if(el){el.textContent=pct+"%";el.style.color=pct>=70?"var(--green)":"var(--red)";}
+}
+function saveDay(){
+  const idx=parseInt(document.getElementById("daySelect").value);
+  const s=SCH[idx];const key=s.date;
+  if(!D[key])D[key]={};
+  const fields={
+    pyq_done:parseInt(document.getElementById("pyq_"+key)?.value)||0,
+    qb_done:parseInt(document.getElementById("qb_"+key)?.value)||0,
+    notes:document.getElementById("notes_"+key)?.value||"",
+    ar:document.getElementById("ar_"+key)?.checked||false,
+    call:document.getElementById("call_"+key)?.checked||false,
+    w2:document.getElementById("w2_"+key)?.checked||false,
+    mt_score:parseInt(document.getElementById("mt_sc_"+key)?.value)||0,
+    mt_weak:document.getElementById("mt_wk_"+key)?.value||"",
+  };
+  D[key]={...D[key],...fields};
+  sv(D);showToast();renderPlanner();renderBacklog();
+}
+// ── BACKLOG ───────────────────────────────────────────────────────────────
+function renderBacklog(){
+  const today=new Date().toISOString().split("T")[0];
+  let blItems=[];
+  SCH.filter(s=>!s.isTest&&!s.isBuffer&&!s.isMock&&s.date<=today).forEach(s=>{
+    const sv2=D[s.date]||{};
+    const topics=sv2.custom_topics||s.topics;
+    const done=sv2.topics_done||[];
+    const notDone=topics.filter(t=>!done.includes(t));
+    notDone.forEach(t=>blItems.push({date:s.date,subj:s.subj,emoji:s.emoji,color:s.color,topic:t,dayNum:s.day,dayTot:s.tot}));
+  });
+  const div=document.getElementById("backlogContent");
+  if(blItems.length===0){
+    div.innerHTML=`<div class="card"><div style="text-align:center;padding:20px;">
+      <div style="font-size:40px;margin-bottom:10px;">🎉</div>
+      <div style="font-size:15px;font-weight:800;color:var(--green);">No backlog!</div>
+      <div style="font-size:12px;color:var(--sub);margin-top:6px;">All studied topics are ticked off.</div>
+    </div></div>`;return;
+  }
+  // Group by subject
+  const grouped={};
+  blItems.forEach(b=>{
+    if(!grouped[b.subj])grouped[b.subj]={emoji:b.emoji,color:b.color,items:[]};
+    grouped[b.subj].items.push(b);
+  });
+  let total=blItems.length;
+  let html=`<div class="card" style="border-left:4px solid var(--orange);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div style="font-size:13px;font-weight:800;color:var(--orange);">⚠️ ${total} topic${total!==1?"s":""} in backlog</div>
+      <div style="font-size:10px;color:var(--sub);">Tap ✓ to mark complete</div>
+    </div>
+    <div class="pbar-wrap">
+      <div class="pbar r" style="width:100%"></div>
+    </div>
+    <div style="font-size:10px;color:var(--sub);margin-top:4px;">Clear these during Buffer day (May 12) or study group call</div>
+  </div>`;
+  Object.entries(grouped).forEach(([subj,g])=>{
+    html+=`<div class="card" style="border-left:4px solid ${g.color};">
+      <div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:8px;">${g.emoji} ${subj} (${g.items.length})</div>
+      ${g.items.map(b=>`<div class="backlog-item">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0;"></div>
+        <div style="flex:1;">
+          <div style="font-size:11px;">${b.topic}</div>
+          <div style="font-size:9px;color:var(--sub);">Day ${b.dayNum}/${b.dayTot} · ${fdate(b.date)}</div>
+        </div>
+        <button class="bl-done-btn" onclick="markBLDone('${b.date}','${b.topic.replace(/'/g,"\'")}')">✓ Done</button>
+      </div>`).join("")}
+    </div>`;
+  });
+  div.innerHTML=html;
+}
+function markBLDone(date2,topic){
+  if(!D[date2])D[date2]={};
+  const done=D[date2].topics_done||[];
+  if(!done.includes(topic))done.push(topic);
+  D[date2].topics_done=done;
+  sv(D);renderBacklog();renderPlanner();showToast();
+}
+// ── MASTER ────────────────────────────────────────────────────────────────
+function renderMaster(){
+  const subjects=[...new Set(SCH.filter(s=>!s.isTest&&!s.isBuffer&&!s.isMock).map(s=>s.subj))];
+  let html="";
+  subjects.forEach(subj=>{
+    const entry=SCH.find(s=>s.subj===subj&&!s.isTest);
+    const color=entry?.color||"var(--blue)";const emoji=entry?.emoji||"📖";
+    const days=SCH.filter(s=>s.subj===subj&&!s.isTest&&!s.isBuffer&&!s.isMock);
+    let cp=0,cq=0,totalTopicsDone=0,totalTopics=0;
+    days.forEach(x=>{
+      const dx=D[x.date]||{};
+      cp+=parseInt(dx.pyq_done)||0;cq+=parseInt(dx.qb_done)||0;
+      const topics=dx.custom_topics||x.topics;
+      totalTopics+=topics.length;
+      totalTopicsDone+=(dx.topics_done||[]).filter(t=>topics.includes(t)).length;
+    });
+    const pt=PYQ[subj]||1,qt=QB[subj]||1;
+    const pp=Math.min(100,Math.round(cp/pt*100));
+    const qp=Math.min(100,Math.round(cq/qt*100));
+    const tp=totalTopics>0?Math.min(100,Math.round(totalTopicsDone/totalTopics*100)):0;
+    const overall=Math.round((pp+qp+tp)/3);
+    function bc2(p){return p>=80?"var(--dg)":p>=40?"var(--do)":"#EF5350";}
+    html+=`<div class="ms-card">
+      <div class="ms-hdr" onclick="togMS(this)">
+        <div class="ms-ico" style="background:${color}22;">${emoji}</div>
+        <div class="ms-info">
+          <div class="ms-name">${subj}</div>
+          <div style="margin-top:4px;background:#eee;border-radius:10px;height:4px;overflow:hidden;">
+            <div style="height:100%;border-radius:10px;background:${bc2(overall)};width:${overall}%;transition:width .5s;"></div>
+          </div>
+          <div class="ms-prog">Topics ${tp}% · PYQ ${pp}% · QB ${qp}%</div>
+        </div>
+        <div class="ms-pct" style="color:${bc2(overall)}">${overall}%</div>
+      </div>
+      <div class="ms-body">
+        <div class="ms-grid">
+          <div class="ms-stat"><div class="ms-sv" style="color:var(--dg)">${totalTopicsDone}</div><div class="ms-sl">Topics Done</div></div>
+          <div class="ms-stat"><div class="ms-sv" style="color:var(--orange)">${Math.max(0,totalTopics-totalTopicsDone)}</div><div class="ms-sl">Topics Left</div></div>
+          <div class="ms-stat"><div class="ms-sv" style="color:var(--blue)">${cp}</div><div class="ms-sl">PYQs Done</div></div>
+          <div class="ms-stat"><div class="ms-sv" style="color:var(--purple)">${cq}</div><div class="ms-sl">QB Done</div></div>
+        </div>
+        <div style="font-size:10px;color:var(--sub);margin-bottom:2px;">Topics (${tp}%)</div>
+        <div class="pbar-wrap"><div class="pbar" style="width:${tp}%;background:${bc2(tp)}"></div></div>
+        <div style="font-size:10px;color:var(--sub);margin:6px 0 2px;">PYQs (${pp}%)</div>
+        <div class="pbar-wrap"><div class="pbar" style="width:${pp}%;background:${bc2(pp)}"></div></div>
+        <div style="font-size:10px;color:var(--sub);margin:6px 0 2px;">QBank (${qp}%)</div>
+        <div class="pbar-wrap"><div class="pbar" style="width:${qp}%;background:${bc2(qp)}"></div></div>
+      </div>
+    </div>`;
+  });
+  document.getElementById("masterContent").innerHTML=html;
+}
+function togMS(el){el.parentElement.querySelector(".ms-body").classList.toggle("open");}
+// ── MINITEST ──────────────────────────────────────────────────────────────
+function renderMT(){
+  const tests=[
+    {date:"2026-04-13",label:"Mini-Test 1",g:"135deg,#E65100,#FF8C00",
+     subjects:["Surgery","Orthopedics","Radiology","FMT","Biochemistry"],
+     revise:"Apr 12 night: Trauma management · Thyroid surgery · FMT medicolegal · Biochem enzyme deficiencies · Hernia types"},
+    {date:"2026-04-22",label:"Mini-Test 2",g:"135deg,#6A1B9A,#9C27B0",
+     subjects:["Microbiology","Anatomy","Psychiatry","ENT"],
+     revise:"Apr 21 night: TB drugs MOA · Malaria life cycle · Tuning fork tests · Antipsychotic doses · Nerve supply key muscles"},
+    {date:"2026-05-01",label:"Mini-Test 3",g:"135deg,#00695C,#009688",
+     subjects:["Gen Physiology","Gen Pharmacology + Immunology","Gen Pathology + Endocrine","Respiratory + CVS Part 1","CVS Part 2 + Hematology","Neurology + Renal + GI + Rheumatology","Dermatology","Anesthesia"],
+     revise:"Apr 30 night: ECG patterns · Neurology localisation · Acid-base rules · DM management · Derma lesion types"},
+    {date:"2026-05-11",label:"Mini-Test 4",g:"135deg,#880E4F,#C2185B",
+     subjects:["PSM","Ophthalmology","Pediatrics","OBG"],
+     revise:"May 10 night: PSM biostatistics formulae · OBG (Sakshi Arora key points) · Paeds milestones & vaccines · Ophthal glaucoma types"},
+  ];
+  let html="";
+  tests.forEach(mt=>{
+    const sv2=D[mt.date]||{};const sc=sv2.mt_score||0;
+    const pct=sc?Math.round(sc/150*100):null;const passed=pct&&pct>=70;
+    let pd=0,pt=0;
+    mt.subjects.forEach(subj=>{
+      SCH.filter(s=>s.subj===subj&&!s.isTest).forEach(s=>{pd+=parseInt((D[s.date]||{}).pyq_done)||0;});
+      pt+=PYQ[subj]||0;
+    });
+    let td=0,tt=0;
+    mt.subjects.forEach(subj=>{
+      SCH.filter(s=>s.subj===subj&&!s.isTest).forEach(s=>{
+        const sv3=D[s.date]||{};const topics=sv3.custom_topics||s.topics;
+        tt+=topics.length;
+        td+=(sv3.topics_done||[]).filter(t=>topics.includes(t)).length;
+      });
+    });
+    const cov=pt>0?Math.round(pd/pt*100):0;
+    const tcov=tt>0?Math.round(td/tt*100):0;
+    html+=`<div class="mt-card">
+      <div class="mt-hdr" style="background:linear-gradient(${mt.g});">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div style="font-size:15px;font-weight:800;">🧪 ${mt.label}</div>
+            <div style="font-size:11px;opacity:.8;margin-top:2px;">${fdate(mt.date)}</div>
+          </div>
+          ${pct!==null?`<div style="background:rgba(255,255,255,.2);border-radius:12px;padding:8px 12px;text-align:center;">
+            <div style="font-size:22px;font-weight:800;">${pct}%</div>
+            <div style="font-size:9px;opacity:.8;">${passed?"✅ PASS":"❌ <70%"}</div>
+          </div>`:`<div style="background:rgba(255,255,255,.15);border-radius:12px;padding:8px 12px;text-align:center;">
+            <div style="font-size:12px;opacity:.8;">Not taken</div></div>`}
+        </div>
+        <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <div style="font-size:10px;opacity:.75;margin-bottom:3px;">📝 PYQ Coverage</div>
+            <div style="background:rgba(255,255,255,.2);border-radius:8px;height:6px;overflow:hidden;">
+              <div style="height:100%;background:#fff;width:${cov}%;border-radius:8px;transition:width .5s;"></div>
+            </div>
+            <div style="font-size:10px;font-weight:700;margin-top:3px;">${cov}% (${pd}/${pt})</div>
+          </div>
+          <div>
+            <div style="font-size:10px;opacity:.75;margin-bottom:3px;">📋 Topics Covered</div>
+            <div style="background:rgba(255,255,255,.2);border-radius:8px;height:6px;overflow:hidden;">
+              <div style="height:100%;background:#FFD700;width:${tcov}%;border-radius:8px;transition:width .5s;"></div>
+            </div>
+            <div style="font-size:10px;font-weight:700;margin-top:3px;">${tcov}% (${td}/${tt})</div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-body">
+        ${mt.subjects.map(subj=>{
+          let d2=0;SCH.filter(s=>s.subj===subj&&!s.isTest).forEach(s=>{d2+=parseInt((D[s.date]||{}).pyq_done)||0;});
+          let td2=0,tt2=0;SCH.filter(s=>s.subj===subj&&!s.isTest).forEach(s=>{
+            const sv3=D[s.date]||{};const topics=sv3.custom_topics||s.topics;
+            tt2+=topics.length;td2+=(sv3.topics_done||[]).filter(t=>topics.includes(t)).length;
+          });
+          const pool=PYQ[subj]||0;const p2=pool>0?Math.round(d2/pool*100):0;
+          const t2=tt2>0?Math.round(td2/tt2*100):0;
+          const entry=SCH.find(s=>s.subj===subj);
+          return `<div class="mt-row">
+            <span style="font-size:11px;">${entry?.emoji||"📖"} ${subj}</span>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span style="font-size:10px;color:var(--sub);">📋${t2}% 📝${p2}%</span>
+              <span class="mt-pct-b" style="background:${p2>=80?"var(--lg)":p2>=50?"var(--lo)":"var(--lr)"};color:${p2>=80?"var(--green)":p2>=50?"var(--orange)":"var(--red)"};">${p2}%</span>
+            </div>
+          </div>`;
+        }).join("")}
+      </div>
+      <div class="mt-bot">
+        <div style="background:#FFF8E1;border-radius:8px;padding:8px;margin-bottom:10px;">
+          <div style="font-size:10px;font-weight:700;color:#F57F17;margin-bottom:3px;">📌 Night-before revision:</div>
+          <div style="font-size:10px;line-height:1.5;">${mt.revise}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11px;font-weight:700;">Your score:</span>
+          <input type="number" style="width:70px;padding:5px 8px;border:2px solid var(--border);border-radius:8px;font-size:13px;font-weight:700;text-align:center;"
+            id="mts_${mt.date}" placeholder="e.g. 112" value="${sc}" oninput="updMTdisp('${mt.date}')">
+          <span style="font-size:11px;color:var(--sub);">/ 150</span>
+          <span id="mtpct_${mt.date}" style="font-size:14px;font-weight:800;color:${pct&&pct>=70?"var(--green)":"var(--red)"}">${pct!==null?pct+"%":""}</span>
+          ${pct!==null?`<span>${passed?"✅":"❌"}</span>`:""}
+          <button class="save-btn" style="font-size:11px;padding:5px 12px" onclick="saveMTS('${mt.date}')">💾</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById("minitestContent").innerHTML=html;
+}
+function updMTdisp(key){
+  const v=parseInt(document.getElementById("mts_"+key)?.value)||0;
+  const pct=Math.round(v/150*100);
+  const el=document.getElementById("mtpct_"+key);
+  if(el){el.textContent=pct+"%";el.style.color=pct>=70?"var(--green)":"var(--red)";}
+}
+function saveMTS(key){
+  if(!D[key])D[key]={};
+  D[key].mt_score=parseInt(document.getElementById("mts_"+key)?.value)||0;
+  sv(D);showToast();renderMT();renderPlanner();
+}
+function showToast(){
+  const t=document.getElementById("toast");
+  t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000);
+}
+</script>
+</body>
+</html>
